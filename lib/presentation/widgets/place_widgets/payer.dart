@@ -11,7 +11,8 @@ class Payer extends StatelessWidget {
     return InkWell(onTap: (){
 Navigator.pushNamed(context, Routes.payerDetails,arguments: {
       'myoffer': offers ,
-       'tripName' : tripName
+       'tripName' : tripName,
+  'price' : offers['price']
 
 });
 

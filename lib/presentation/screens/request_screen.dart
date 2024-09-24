@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:intl/intl.dart';
 import '../router/app_router.dart';
 
@@ -15,7 +16,7 @@ class Request extends StatelessWidget {
   var notesController = TextEditingController();
   var guestsController = TextEditingController();
   var formkey = GlobalKey<FormState>();
-  var date=DateFormat.yMd().format(DateTime.now());
+  var date = DateFormat.yMd().format(DateTime.now());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,7 +26,7 @@ class Request extends StatelessWidget {
       body: Form(
           key: formkey,
           child: Padding(
-            padding: EdgeInsets.all(20.0),
+            padding: const EdgeInsets.all(20.0),
             child: SingleChildScrollView(
               child: Column(
                 children: [
@@ -57,7 +58,7 @@ class Request extends StatelessWidget {
                   TextFormField(
                     validator: (value) {
                       if (value!.isEmpty || value.length != 11) {
-                          return 'Enter a valid number';
+                        return 'Enter a valid number';
                       }
                       return null;
                     },
@@ -99,12 +100,10 @@ class Request extends StatelessWidget {
                   const SizedBox(
                     height: 25.0,
                   ),
-                  SizedBox(width: MediaQuery.of(context).size.width/2,
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width / 2,
                     child: MaterialButton(
                       onPressed: () {
-
-
-
                         if (formkey.currentState!.validate()) {
                           final databaseReference =
                               FirebaseFirestore.instance.collection('requests');
@@ -118,17 +117,24 @@ class Request extends StatelessWidget {
                             'trip': tripname,
                             'status': 'new',
                             'date': date
-
                           });
 
                           Navigator.pushNamed(context, Routes.homeLayout);
+                          Fluttertoast.showToast(gravity: ToastGravity.BOTTOM,
+                              msg:
+                                  'Your Request sent successfully,the agency will call you as soon as possible',
+                              fontSize: 12.sp,
+
+                              toastLength: Toast.LENGTH_LONG,
+                          backgroundColor: Colors.black,
+                          textColor: Colors.amberAccent);
                         }
                       },
                       color: Colors.amber,
                       child: Text(
                         'Send Request',
-                        style:
-                            TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 18.sp, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),

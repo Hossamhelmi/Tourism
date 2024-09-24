@@ -20,6 +20,41 @@ class Routes {
   static const String request = '/Request';
   static const String search = '/Search';
 }
+void main() {
+  List<int> plusOne(List<int> digits) {
+
+    if(digits.last==9){
+      String x="";
+      for(int i in digits){
+        x+=i.toString();
+      }
+      int y = int.parse(x);
+      y++;
+      x=y.toString();
+
+      for(int i in x){
+        digits.clear();
+        digits.add(int.parse(x[i]));
+      }
+
+      return digits;
+    }else {
+      digits.last=digits.last+1;
+      return digits;
+    }
+  }
+}
+
+  int strStr(String haystack, String needle) {
+    if( haystack == needle ){
+      return -1 ;
+    }
+    return 1 ;
+
+  }
+
+
+
 
 class AppRouter {
   static Route? onGeneratedRoute(RouteSettings routeSettings) {
@@ -45,7 +80,7 @@ class AppRouter {
             images: routeArguments['images'],
             offers: routeArguments['offers'],));
       case (Routes.payerDetails):
-        return MaterialPageRoute(builder: (context) =>  PayerDetails(myoffer: routeArguments!['myoffer'],tripName: routeArguments['tripName'],));
+        return MaterialPageRoute(builder: (context) =>  PayerDetails(myoffer: routeArguments!['myoffer'],tripName: routeArguments['tripName'],price: routeArguments['price'],));
       case (Routes.homeLayout):
         return MaterialPageRoute(builder: (context) => const HomeLayout());
       case (Routes.aboutUs):

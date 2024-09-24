@@ -70,13 +70,14 @@ final Uri url=Uri.parse('https://docs.google.com/forms/d/e/1FAIpQLSdrYOACHio_3Of
             onTap: () {
               launchUrl(url);
             },
-            child: const ListTile(
+            child:  const ListTile(
               title: Text('Become a Partner'),
               leading: Icon(Icons.join_full),
               trailing: Icon(Icons.arrow_forward_ios),
               style: ListTileStyle.list,
             ),
-        ),SizedBox(
+        ),
+SizedBox(
           height: 15.h,
         ),
         InkWell(
